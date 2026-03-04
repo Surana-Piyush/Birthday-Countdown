@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Launch countdown timer</title>
+
+  <style>
+    body {
+      background-color: hsl(235, 16%, 14%);
+      background-image: url("./images/bg-stars.svg"),
+        url(./images/pattern-hills.svg);
+      background-repeat: repeat, no-repeat;
+      background-position: top left, bottom center;
+      background-size: auto, 100% auto;
+      display: flex;
+      color: white;
+      justify-content: center;
+      align-items: center;
+      height: 87vh;
+      font-family: "Red Hat Text", sans-serif;
+      padding-top: 80px;
+    }
+
+    h2 {
+      font-family: 'Red Hat Text', sans-serif;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      text-align: center;
+    }
+
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      /* margin-top: 20px; */
+      margin-bottom: 200px;
+    }
+
+    .timer {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flipping-time {
+      position: relative;
+      /* needed for pseudo elements */
+
+      background-color: hsl(236, 21%, 26%);
+      width: 120px;
+      height: 120px;
+
+      border-radius: 10px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow: 0 8px 0 hsl(234, 17%, 12%);
+    }
+
+    .flipping-time::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      background-color: rgba(0, 0, 0, 0.2);
+      top: 50%;
+      left: 0;
+    }
+
+    .flipping-time::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: hsl(235, 16%, 14%);
+      border-radius: 50%;
+      top: 50%;
+      left: -6px;
+      transform: translateY(-50%);
+      box-shadow: 120px 0 hsl(235, 16%, 14%);
+    }
+
+    .flipping-time>span {
+      color: hsl(345, 95%, 68%);
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+
+    #time {
+      margin-top: 20px;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: hsl(237, 18%, 59%);
+      text-align: center;
+    }
+
+    .time-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>It's Almost My Birthday !!</h2>
+
+    <div class="timer">
+
+
+      <div class="time-box">
+        <div class="flipping-time">
+          <span id="day-time"></span>
+        </div>
+        <span id="time">Days</span>
+      </div>
+
+      <div class="time-box">
+        <div class="flipping-time">
+          <span id="hour-time"></span>
+        </div>
+        <span id="time">Hours</span>
+      </div>
+
+      <div class="time-box">
+        <div class="flipping-time">
+          <span id="min-time"></span>
+        </div>
+        <span id="time">Minutes</span>
+      </div>
+
+      <div class="time-box">
+        <div class="flipping-time">
+          <span id="sec-time"></span>
+        </div>
+        <span id="time">Seconds</span>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    setInterval(function () {
+      var today = new Date().getTime();
+      var target = new Date("April 01, 2026 00:00:00").getTime();
+      const difference = target - today;
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      var day = document.getElementById("day-time");
+      day.textContent = days;
+
+      var hour = document.getElementById("hour-time");
+      hour.textContent = hours
+
+      var min = document.getElementById("min-time");
+      min.textContent = minutes;
+
+      var sec = document.getElementById("sec-time");
+      sec.textContent = seconds;
+    }, 1000);
+
+  </script>
+
+</body>
+
+</html>
