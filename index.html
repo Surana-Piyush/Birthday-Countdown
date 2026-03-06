@@ -115,12 +115,72 @@
       flex-direction: column;
       align-items: center;
     }
+
+    .birthday-card {
+      border-radius: 10px;
+      margin-bottom: 170px;
+      padding: 25px;
+      background-color: hsl(236, 21%, 26%);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      color: hsl(345, 95%, 68%);
+      transition: opacity 0.5s ease;
+    }
+
+    .date-input input {
+      background: hsl(236, 19%, 34%);
+      border: 2px solid hsl(345, 95%, 68%);
+      color: white;
+      padding: 12px 18px;
+      font-size: 16px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    #start-btn {
+
+      background: hsl(345, 95%, 68%);
+      border: none;
+
+      padding: 12px 30px;
+      border-radius: 8px;
+
+      color: white;
+      font-size: 16px;
+
+      cursor: pointer;
+
+      transition: 0.2s;
+    }
+
+    #start-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .fade-out {
+      opacity: 0;
+    }
   </style>
+
 </head>
 
 <body>
 
-  <div class="container">
+  <div class="birthday-card">
+
+    <h2>🎂 When is your<br> birthday?</h2>
+
+    <div class="date-input">
+      <input type="date" id="birthday">
+    </div>
+
+    <button id="start-btn">Start Countdown</button>
+
+  </div>
+
+  <div class="container" style="display: none;">
     <h2>It's Almost Your Birthday !!</h2>
 
     <div class="timer">
@@ -158,27 +218,58 @@
 
 
   <script>
+
+    document.getElementById("start-btn").addEventListener("click", function () {
+      const birthdayInput = document.getElementById("birthday").value;
+
+      if (!birthdayInput) {
+        alert("Please select your birthday");
+        return;
+      }
+      const card = document.querySelector(".birthday-card");
+      const container = document.querySelector(".container");
+
+      card.classList.add("fade-out");
+
+      setTimeout(() => {
+        card.style.display = "none";
+        container.style.display = "block";
+      }, 500);
+    });
+
     setInterval(function () {
-      var today = new Date().getTime();
-      var target = new Date("May 05, 2026 00:00:00").getTime();
-      const difference = target - today;
+
+      const birthdayInput = document.getElementById("birthday").value;
+      if (!birthdayInput) return;
+
+      const now = new Date();
+      const nowTime = now.getTime();
+
+      const userBirthday = new Date(birthdayInput);
+
+      const month = userBirthday.getMonth();
+      const day = userBirthday.getDate();
+
+      const currentYear = now.getFullYear();
+
+      let target = new Date(currentYear, month, day);
+
+      if (target < now) {
+        target = new Date(currentYear + 1, month, day);
+      }
+
+      const difference = target.getTime() - nowTime;
 
       const days = Math.floor(difference / (1000 * 60 * 60 * 24));
       const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
-      var day = document.getElementById("day-time");
-      day.textContent = days;
+      document.getElementById("day-time").textContent = days;
+      document.getElementById("hour-time").textContent = hours;
+      document.getElementById("min-time").textContent = minutes;
+      document.getElementById("sec-time").textContent = seconds;
 
-      var hour = document.getElementById("hour-time");
-      hour.textContent = hours
-
-      var min = document.getElementById("min-time");
-      min.textContent = minutes;
-
-      var sec = document.getElementById("sec-time");
-      sec.textContent = seconds;
     }, 1000);
 
   </script>
